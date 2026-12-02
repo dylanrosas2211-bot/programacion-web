@@ -1,30 +1,15 @@
-import {  useState } from "react";
-
-const URL = "https://pokeapi.co/api/v2/pokemon/pikachu"
+import useFetch from "../hooks/useFetch";
 
 function Pokemon() {
-  const [pokemones, setPokemones] = useState(null)
+  const {pokemones,traerPokemones,setBuscar} = useFetch()
 
-
-
-
-  async function traerPokemones() {
-    try {
-      const traerPokemon= await fetch(
-        `https://pokeapi.co/api/v2/pokemon/${buscar}`,
-      );
-      const pokemon = await traerPokemon.json();
-      console.log(pokemon);
-      setPokemones(pokemon)
-    } catch (error) {
-      console.log("Hubo un error", error);
-    }
- }
-
+  function handleSubmit(event) {
+    event.preventDefault()
+  }
   return (
-    <>
+    <form onSubmit={event => handleSubmit(event)}>
       <input type="text" placeholder="ingrese un pokemon" onChange={event => setBuscar(event.target.value)}/>
-      <button onClick={traerPokemones}>click me</button>
+      <button onClick={traerPokemones} >click me</button>
       {pokemones ?
         <>
           <h3>{pokemones.name}</h3>
@@ -33,7 +18,7 @@ function Pokemon() {
         </>
         :
         <>cargando...</>}
-    </>
+    </form>
   );
 }
 
